@@ -1,0 +1,53 @@
+// =============================================
+// CatWeight AI - Prisma Schema
+// =============================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Enums ──────────────────────────────────
+
+enum AgeCategory {
+  Kitten
+  Adult
+  Senior
+}
+
+enum Gender {
+  Male
+  Female
+}
+
+// ─── Table 1: Admins (Veterinarians) ────────
+
+model Admin {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  password_hash String
+  created_at    DateTime @default(now())
+
+  @@map("admins")
+}
+
+// ─── Table 2: Predictions ───────────────────
+
+model Prediction {
+  id                      String      @id @default(uuid())
+  cat_name                String
+  breed                   String
+  age_category            AgeCategory
+  gender                  Gender
+  original_image_url      String
+  cropped_image_url       String?
+  estimated_weight_kg     Float?
+  confidence_percentage   Int?
+  reasoning               String?
+  created_at              DateTime    @default(now())
+
+  @@map("predictions")
+}

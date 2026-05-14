@@ -39,3 +39,16 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/src/generated/prisma
+
+# YOLO microservice
+yolo-service/venv/
+yolo-service/models/
+*.pt
+
+# Uploaded images
+public/uploads/originals/*
+public/uploads/cropped/*
+!public/uploads/originals/.gitkeep
+!public/uploads/cropped/.gitkeep
